@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7 كلمات · إنجليزي يومي</title>
+<meta name="theme-color" content="#0F1620">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="7 كلمات">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1620; --ink-2:#161F2B; --surface:#1C2734; --line:#2B3949;
+    --ivory:#E8E4DA; --muted:#8496A8; --dim:#55677B;
+    --brass:#D3A94B; --tide:#4FB3A6; --rust:#C85A54;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{overflow-x:hidden}
+  body{background:var(--ink);color:var(--ivory);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;
+       min-height:100vh;padding:20px 16px 48px;width:100%;max-width:560px;margin:0 auto;overflow-x:hidden}
+  h1{font-size:21px;font-weight:600;line-height:1.4}
+  .view{display:none} .view.on{display:block}
+  .eyebrow{font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);direction:ltr;text-align:right}
+
+  /* --- stats row --- */
+  .stats{display:flex;gap:8px;margin-top:18px}
+  .stat{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;min-width:0}
+  .stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;direction:ltr}
+  .stat span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+  .stat.s1 b{color:var(--brass)} .stat.s2 b{color:var(--tide)} .stat.s3 b{color:var(--ivory)}
+
+  /* --- today card --- */
+  .today{margin-top:14px;background:var(--surface);border:1px solid var(--brass);border-radius:18px;padding:20px}
+  .today.rest{border-color:var(--line)}
+  .t-unit{font-size:11px;color:var(--brass);letter-spacing:.05em}
+  .t-title{font-size:19px;font-weight:600;margin-top:6px;line-height:1.4}
+  .t-line{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.7}
+  .t-words{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-family:'Space Grotesk',sans-serif;direction:ltr;font-size:12px;background:var(--ink-2);border:1px solid var(--line);color:var(--muted);padding:5px 9px;border-radius:8px}
+
+  .bar-strip{display:flex;gap:2px;height:18px;margin-top:20px;width:100%}
+  .seg{flex:1 1 0;min-width:0;background:var(--ink-2);border-radius:2px;transform:scaleY(.4);transform-origin:bottom;transition:.35s}
+  .seg.on{background:var(--tide);transform:scaleY(1)}
+  .seg.due{background:var(--brass);transform:scaleY(.75)}
+  .cap{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:8px}
+
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
+  .mbtn{background:var(--ink-2);border:1px solid var(--line);color:var(--muted);border-radius:13px;padding:14px 10px;font-family:inherit;font-size:13px;cursor:pointer}
+  .mbtn:active{transform:scale(.98)}
+
+  /* --- shared --- */
+  .bar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .back{background:none;border:1px solid var(--line);color:var(--muted);width:36px;height:36px;flex:0 0 36px;border-radius:10px;font-size:15px;cursor:pointer;font-family:inherit}
+  .bar h2{font-size:15px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .step{font-family:'Space Grotesk',sans-serif;font-size:12px;color:var(--dim);direction:ltr;flex:0 0 auto}
+  .track{height:3px;background:var(--ink-2);border-radius:2px;overflow:hidden;margin-bottom:16px}
+  .track i{display:block;height:100%;background:var(--brass);width:0;transition:width .3s}
+  .btn{width:100%;padding:16px;border-radius:14px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;
+       border:1px solid var(--brass);background:var(--brass);color:#12191F;margin-top:16px}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+  .btn.tide{background:var(--tide);border-color:var(--tide);color:#0F1620}
+  .btn[hidden]{display:none}
+
+  /* --- learn card --- */
+  .stage{perspective:1400px}
+  .card{position:relative;width:100%;height:400px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+  .card.flipped{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);
+        border:1px solid var(--line);border-radius:18px;padding:24px 20px;cursor:pointer}
+  .face.front{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  .face.back-f{transform:rotateY(180deg);background:var(--ink-2);border-color:#33465A;overflow-y:auto;padding:22px 18px}
+  .word{font-family:'Space Grotesk',sans-serif;direction:ltr;font-size:32px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+  .word.sm{font-size:21px}
+  .phon{color:var(--brass);font-size:16px;margin-top:14px}
+  .tap{color:var(--dim);font-size:11px;margin-top:20px}
+  .speak{position:absolute;top:12px;left:12px;background:transparent;border:1px solid var(--line);color:var(--muted);
+         width:38px;height:38px;border-radius:50%;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+  .bhead{text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .bword{font-family:'Space Grotesk',sans-serif;direction:ltr;color:var(--muted);font-size:13px}
+  .meaning{font-size:22px;font-weight:600;line-height:1.5;margin-top:6px}
+  .exlabel{font-size:11px;color:var(--dim);margin:14px 0 8px}
+  .ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px;display:flex;gap:10px}
+  .ex-say{background:none;border:none;color:var(--brass);font-size:14px;cursor:pointer;flex:0 0 auto;padding:2px}
+  .ex-body{flex:1;min-width:0}
+  .ex-en{font-family:'Space Grotesk',sans-serif;direction:ltr;text-align:left;font-size:14px;font-weight:500;line-height:1.5}
+  .ex-ar{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.6;font-weight:300}
+  .hint{margin-top:12px;font-size:11px;color:var(--dim);line-height:1.7;border-top:1px solid var(--line);padding-top:10px}
+
+  /* --- quiz --- */
+  .qtype{font-size:10px;letter-spacing:.1em;color:var(--dim);text-align:center;margin-bottom:8px}
+  .qtype.rev{color:var(--tide)}
+  .qprompt{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 18px;text-align:center;min-height:118px;display:flex;flex-direction:column;justify-content:center}
+  .qkind{font-size:11px;color:var(--dim);margin-bottom:12px}
+  .qtext{font-size:25px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+  .qtext.en{font-family:'Space Grotesk',sans-serif;direction:ltr}
+  .qtext.sm{font-size:18px}
+  .opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .opt{padding:15px;border-radius:13px;border:1px solid var(--line);background:var(--ink-2);color:var(--ivory);
+       font-family:inherit;font-size:15px;cursor:pointer;text-align:center;overflow-wrap:anywhere}
+  .opt.en{font-family:'Space Grotesk',sans-serif;direction:ltr;font-weight:500}
+  .opt.right{border-color:var(--tide);background:rgba(79,179,166,.16);color:var(--tide)}
+  .opt.wrong{border-color:var(--rust);background:rgba(200,90,84,.14);color:var(--rust)}
+
+  /* --- result --- */
+  .score{text-align:center;padding:30px 0 6px}
+  .big{font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;line-height:1;direction:ltr}
+  .big.pass{color:var(--tide)} .big.fail{color:var(--brass)}
+  .verdict{font-size:16px;font-weight:600;margin-top:12px;line-height:1.6}
+  .sched{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.7}
+  .rlist{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+  .rlist h3{font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:500}
+  .rrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1E2833;font-size:14px;gap:10px}
+  .rrow span:first-child{font-family:'Space Grotesk',sans-serif;direction:ltr;color:var(--muted);flex:0 0 auto}
+  .rrow span:last-child{text-align:left}
+  .rrow.miss span:first-child{color:var(--rust)}
+
+  /* --- browse --- */
+  input[type=text],textarea{width:100%;background:var(--ink-2);border:1px solid var(--line);color:var(--ivory);
+    border-radius:12px;padding:13px;font-family:inherit;font-size:14px}
+  textarea{min-height:110px;direction:ltr;text-align:left;font-size:11px}
+  .brow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #1E2833}
+  .brow .bx{background:none;border:none;color:var(--brass);cursor:pointer;font-size:14px;flex:0 0 auto}
+  .brow .bi{flex:1;min-width:0}
+  .brow .be{font-family:'Space Grotesk',sans-serif;direction:ltr;font-size:14px;font-weight:500}
+  .brow .ba{font-size:12px;color:var(--muted);margin-top:2px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:0 0 8px}
+  .dot.l{background:var(--tide)}
+
+  /* --- speak drill --- */
+  .drill{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .d-ar{font-size:21px;font-weight:600;line-height:1.6}
+  .d-en{font-family:'Space Grotesk',sans-serif;direction:ltr;font-size:17px;color:var(--tide);line-height:1.5;font-weight:500}
+  .d-hide{color:var(--dim);font-size:13px}
+
+  .note{font-size:11px;color:#455567;margin-top:12px;line-height:1.8}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<section class="view on" id="v-home">
+  <div class="eyebrow">Daily English</div>
+  <h1>7 كلمات كل يوم</h1>
+  <div class="stats">
+    <div class="stat s1"><b id="s-streak">0</b><span>يوم متتالٍ</span></div>
+    <div class="stat s2"><b id="s-learned">0</b><span>كلمة محفوظة</span></div>
+    <div class="stat s3"><b id="s-day">0</b><span>يوم مكتمل</span></div>
+  </div>
+
+  <div class="today" id="today"></div>
+
+  <div class="bar-strip" id="strip"></div>
+  <div class="cap"><span id="cap-l"></span><span id="cap-r"></span></div>
+
+  <div class="menu">
+    <button class="mbtn" id="m-browse">📖 تصفّح كل الكلمات</button>
+    <button class="mbtn" id="m-drill">🎙️ تمرين النطق</button>
+    <button class="mbtn" id="m-review">🔁 مراجعة حرة</button>
+    <button class="mbtn" id="m-backup">💾 نسخة احتياطية</button>
+  </div>
+  <div class="note"><b>الأحد–الجمعة:</b> 7 كلمات جديدة + المستحق من المراجعة.<br>
+  <b>السبت:</b> مراجعة مكثفة — 30 كلمة من كل ما مضى، بأولوية الأضعف عندك.<br>
+  المراجعة المتباعدة: كل كلمة تعود بعد 1 → 3 → 7 → 16 → 35 → 90 يوماً. أخطأت فيها؟ ترجع من البداية.</div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section class="view" id="v-learn">
+  <div class="bar">
+    <button class="back" id="l-back">→</button>
+    <h2 id="l-title"></h2><span class="step" id="l-step"></span>
+  </div>
+  <div class="track"><i id="l-track"></i></div>
+  <div class="stage">
+    <div class="card" id="card">
+      <div class="face front">
+        <button class="speak" id="speak">🔊</button>
+        <div class="word" id="w-en"></div>
+        <div class="phon" id="w-ph"></div>
+        <div class="tap">اضغط للترجمة والأمثلة</div>
+      </div>
+      <div class="face back-f" id="face-back">
+        <div class="bhead"><div class="bword" id="b-en"></div><div class="meaning" id="w-ar"></div></div>
+        <div class="exlabel">جملتان جاهزتان — اضغط 🔈 لسماعهما</div>
+        <div id="w-ex"></div>
+        <div class="hint" id="w-note"></div>
+      </div>
+    </div>
+  </div>
+  <button class="btn" id="l-next">التالي</button>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="view" id="v-quiz">
+  <div class="bar">
+    <button class="back" id="q-back">→</button>
+    <h2 id="q-title"></h2><span class="step" id="q-step"></span>
+  </div>
+  <div class="track"><i id="q-track"></i></div>
+  <div class="qtype" id="q-type"></div>
+  <div class="qprompt">
+    <div class="qkind" id="q-kind"></div>
+    <div class="qtext" id="q-text"></div>
+  </div>
+  <div class="opts" id="q-opts"></div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section class="view" id="v-result">
+  <div class="score">
+    <div class="big" id="r-score"></div>
+    <div class="verdict" id="r-verdict"></div>
+    <div class="sched" id="r-sched"></div>
+  </div>
+  <div class="rlist"><h3 id="r-h">كلمات الجلسة</h3><div id="r-rows"></div></div>
+  <button class="btn tide" id="r-continue"></button>
+  <button class="btn ghost" id="r-retry" hidden></button>
+</section>
+
+<!-- ============ BROWSE ============ -->
+<section class="view" id="v-browse">
+  <div class="bar"><button class="back" id="b-back">→</button><h2>كل الكلمات</h2><span class="step" id="b-count"></span></div>
+  <input type="text" id="b-search" placeholder="ابحث بالعربي أو الإنجليزي...">
+  <div id="b-list" style="margin-top:8px"></div>
+</section>
+
+<!-- ============ SPEAK DRILL ============ -->
+<section class="view" id="v-drill">
+  <div class="bar"><button class="back" id="d-back">→</button><h2>تمرين النطق</h2><span class="step" id="d-step"></span></div>
+  <div class="note" style="margin:0 0 14px">اقرأ الجملة العربية، وقُلها بالإنجليزية <b>بصوت مسموع</b>، ثم اكشف الإجابة.</div>
+  <div class="drill">
+    <div class="d-ar" id="d-ar"></div>
+    <div class="d-hide" id="d-hide">— قُلها بصوتك أولاً —</div>
+    <div class="d-en" id="d-en" style="display:none"></div>
+  </div>
+  <button class="btn" id="d-reveal">اكشف الإجابة</button>
+  <button class="btn ghost" id="d-next">جملة أخرى</button>
+</section>
+
+<!-- ============ BACKUP ============ -->
+<section class="view" id="v-backup">
+  <div class="bar"><button class="back" id="k-back">→</button><h2>نسخة احتياطية</h2></div>
+  <div class="note" style="margin:0 0 12px">تقدّمك محفوظ في متصفح جوالك فقط. إذا مسحت بيانات Safari، يضيع. انسخ هذا النص واحفظه في ملاحظاتك من وقت لآخر.</div>
+  <textarea id="k-data" readonly></textarea>
+  <button class="btn" id="k-copy">نسخ التقدّم</button>
+  <div class="note">لاستعادة نسخة قديمة: الصق النص هنا واضغط استعادة.</div>
+  <textarea id="k-in" placeholder="الصق نص النسخة هنا..."></textarea>
+  <button class="btn ghost" id="k-restore">استعادة</button>
+  <button class="btn ghost" id="k-reset" style="border-color:#4A2A2A;color:#C85A54">تصفير كل التقدّم</button>
+</section>
+
+<script>
+/* ================================================================
+   words.js — قاعدة الكلمات
+   كل يوم = 7 كلمات. كل كلمة = معنى + جملتان مستخدمتان.
+   لإضافة شهر جديد: أضف كائنات {u,t,w} في نهاية المصفوفة فقط.
+   ================================================================ */
+const DAYS = [
+
+/* ========== الوحدة 1: محاضرة دونير (7 أيام) ========== */
+{u:"محاضرة دونير",t:"جوهر الفكرة (1)",w:[
+ {en:"marginal",ph:"مارْجِنَل",ar:"هامشي / بسيط جداً",n:"العمود الفقري للمحاضرة.",ex:[
+   ["I made a marginal change to my routine, and it worked.","أجريت تغييراً هامشياً على روتيني، ونجح."],
+   ["Even a marginal improvement is still an improvement.","حتى التحسّن الهامشي يبقى تحسّناً."]]},
+ {en:"adjustment",ph:"أَجَسْتْمِنت",ar:"تعديل / تأقلم",n:"",ex:[
+   ["I need to make one small adjustment to my schedule.","أحتاج إلى تعديل صغير واحد على جدولي."],
+   ["It took me a week to make the adjustment.","استغرقت أسبوعاً للتأقلم."]]},
+ {en:"incremental",ph:"إنكْرِمِنتَل",ar:"تدريجي بخطوات صغيرة",n:"",ex:[
+   ["My progress is slow but incremental.","تقدّمي بطيء لكنه تدريجي متراكم."],
+   ["We are making incremental improvements every week.","نُجري تحسينات تدريجية كل أسبوع."]]},
+ {en:"ambitious",ph:"أمْبِشَس",ar:"طموح",n:"من عنوان المحاضرة.",ex:[
+   ["I have an ambitious goal for this year.","لديّ هدف طموح لهذا العام."],
+   ["Don't be afraid of ambitious plans — break them down.","لا تخف من الخطط الطموحة — فكّكها."]]},
+ {en:"achievable",ph:"أتْشيفَبِل",ar:"قابل للتحقيق",n:"",ex:[
+   ["Make the goal smaller until it becomes achievable.","صغّر الهدف حتى يصبح قابلاً للتحقيق."],
+   ["Is this deadline achievable?","هل هذا الموعد النهائي قابل للتحقيق؟"]]},
+ {en:"manageable",ph:"مانِجَبِل",ar:"في المتناول",n:"",ex:[
+   ["Seven words a day is manageable.","سبع كلمات في اليوم أمر في المتناول."],
+   ["Let's keep the workload manageable.","لنُبقِ حجم العمل ضمن المعقول."]]},
+ {en:"break down",ph:"بريك داون",ar:"يُفكّك لأجزاء",n:"",ex:[
+   ["Break down the task into small steps.","فكّك المهمة إلى خطوات صغيرة."],
+   ["When I break down my goals, I stop feeling lost.","حين أفكّك أهدافي، أتوقف عن الشعور بالضياع."]]}
+]},
+{u:"محاضرة دونير",t:"جوهر الفكرة (2)",w:[
+ {en:"compound",ph:"كَمْباوند",ar:"يتراكم تراكماً مركّباً",n:"نفس مفهوم الفائدة المركّبة.",ex:[
+   ["Small efforts compound over time.","الجهود الصغيرة تتراكم مع الوقت."],
+   ["Everything you learn today will compound later.","كل ما تتعلمه اليوم سيتراكم لاحقاً."]]},
+ {en:"consistency",ph:"كِنسِسْتَنسي",ar:"الاستمرارية / الثبات",n:"",ex:[
+   ["Consistency matters more than intensity.","الاستمرارية أهم من الشدّة."],
+   ["I got results through consistency, not motivation.","حصلت على نتائج بالاستمرارية، لا بالحماس."]]},
+ {en:"momentum",ph:"مومِنتَم",ar:"الزخم / قوة الاندفاع",n:"",ex:[
+   ["After three days, I started to feel the momentum.","بعد ثلاثة أيام، بدأت أشعر بالزخم."],
+   ["Don't stop now — you'll lose your momentum.","لا تتوقف الآن — ستفقد زخمك."]]},
+ {en:"habit",ph:"هابِت",ar:"عادة",n:"",ex:[
+   ["Reading before bed became a habit.","صارت القراءة قبل النوم عادة."],
+   ["It takes weeks to build a new habit.","بناء عادة جديدة يستغرق أسابيع."]]},
+ {en:"effort",ph:"إفَرت",ar:"جُهد",n:"",ex:[
+   ["It takes very little effort, but I do it every day.","يتطلب جهداً بسيطاً، لكني أفعله كل يوم."],
+   ["Your effort will pay off.","جهدك سيؤتي ثماره."]]},
+ {en:"step by step",ph:"سْتِب باي سْتِب",ar:"خطوة بخطوة",n:"",ex:[
+   ["I'm learning English step by step.","أتعلم الإنجليزية خطوة بخطوة."],
+   ["Let's go through it step by step.","لنمرّ عليها خطوة بخطوة."]]},
+ {en:"a little bit better",ph:"",ar:"أفضل بقليل",n:"عبارة يكررها في المحاضرة.",ex:[
+   ["I just want to be a little bit better than yesterday.","أريد فقط أن أكون أفضل بقليل من الأمس."],
+   ["Try to make each one a little bit better.","حاول أن تجعل كل واحدة أفضل بقليل."]]}
+]},
+{u:"محاضرة دونير",t:"لماذا نفشل (1)",w:[
+ {en:"overwhelming",ph:"أوفَرْوِلمينج",ar:"ساحق / يفوق الاحتمال",n:"",ex:[
+   ["The list of tasks was overwhelming, so I picked one.","كانت قائمة المهام ساحقة، فاخترت واحدة."],
+   ["Job searching can feel overwhelming.","البحث عن وظيفة قد يبدو ساحقاً."]]},
+ {en:"daunting",ph:"دونتينج",ar:"مُرهِب / مُثبِّط",n:"",ex:[
+   ["Learning a new language is daunting at first.","تعلّم لغة جديدة مُرهِب في البداية."],
+   ["The interview seemed daunting, but I was prepared.","بدت المقابلة مُرهِبة، لكني كنت مستعداً."]]},
+ {en:"willpower",ph:"وِلباور",ar:"قوة الإرادة",n:"يقول إنها غير موثوقة.",ex:[
+   ["Don't rely on willpower; rely on small steps.","لا تعتمد على قوة الإرادة؛ اعتمد على الخطوات الصغيرة."],
+   ["My willpower is weakest at night.","قوة إرادتي أضعف ما تكون ليلاً."]]},
+ {en:"discipline",ph:"دِسِبْلِن",ar:"الانضباط",n:"",ex:[
+   ["Discipline beats motivation.","الانضباط يتفوق على الحماس."],
+   ["I need more discipline with my sleep schedule.","أحتاج انضباطاً أكثر في جدول نومي."]]},
+ {en:"procrastinate",ph:"بروكْراسْتينيت",ar:"يُسوّف / يؤجّل",n:"",ex:[
+   ["I always procrastinate when the task is too big.","أُسوّف دائماً حين تكون المهمة كبيرة."],
+   ["Stop procrastinating and send the application.","توقف عن التسويف وأرسل طلب التوظيف."]]},
+ {en:"give up",ph:"جِف أب",ar:"يستسلم",n:"",ex:[
+   ["I almost gave up, but I kept going.","كدت أستسلم، لكني واصلت."],
+   ["Never give up on a goal — just make it smaller.","لا تتخلَّ عن هدفك — فقط صغّره."]]},
+ {en:"resolution",ph:"رِزوليوشن",ar:"عزم / قرار",n:"New Year's resolution.",ex:[
+   ["My resolution is to read one page a day.","قراري هو قراءة صفحة واحدة يومياً."],
+   ["Most resolutions fail because they're too big.","معظم القرارات تفشل لأنها كبيرة جداً."]]}
+]},
+{u:"محاضرة دونير",t:"لماذا نفشل (2)",w:[
+ {en:"tedious",ph:"تيديَس",ar:"مُمِل ورتيب",n:"",ex:[
+   ["The work is tedious, but the result is worth it.","العمل مُمِل، لكن النتيجة تستحق."],
+   ["Editing videos can be tedious.","مونتاج الفيديو قد يكون مُملاً."]]},
+ {en:"mundane",ph:"مَنْدين",ar:"عادي / روتيني بلا بريق",n:"",ex:[
+   ["I use mundane moments to learn new words.","أستغل اللحظات العادية لتعلّم كلمات جديدة."],
+   ["Even mundane tasks add up.","حتى المهام الروتينية تتراكم."]]},
+ {en:"distraction",ph:"دِسْتْراكشن",ar:"تشتيت / إلهاء",n:"",ex:[
+   ["My phone is my biggest distraction.","جوّالي أكبر مصدر تشتيت لي."],
+   ["I put my phone away to avoid distractions.","أُبعد جوّالي لتجنّب المشتتات."]]},
+ {en:"stick with it",ph:"",ar:"يستمر عليه ولا يتركه",n:"",ex:[
+   ["It's hard at first, but stick with it.","صعب في البداية، لكن استمر عليه."],
+   ["If you stick with it, you will see results.","إذا استمررت عليه، سترى نتائج."]]},
+ {en:"show up",ph:"شو أب",ar:"يحضر ويلتزم بالظهور",n:"",ex:[
+   ["Just show up every day, even for five minutes.","فقط احضر كل يوم، ولو لخمس دقائق."],
+   ["He showed up on time for the interview.","حضر في الموعد للمقابلة."]]},
+ {en:"day in, day out",ph:"",ar:"يوماً بعد يوم بلا انقطاع",n:"",ex:[
+   ["I practice English day in, day out.","أتدرب على الإنجليزية يوماً بعد يوم."],
+   ["Doing it day in, day out makes the difference.","فعلها يوماً بعد يوم هو ما يصنع الفرق."]]},
+ {en:"in the long run",ph:"",ar:"على المدى الطويل",n:"",ex:[
+   ["Small changes pay off in the long run.","التغييرات الصغيرة تؤتي ثمارها على المدى الطويل."],
+   ["In the long run, consistency wins.","على المدى الطويل، تنتصر الاستمرارية."]]}
+]},
+{u:"محاضرة دونير",t:"من هو دونير",w:[
+ {en:"attention deficit",ph:"أتِنشن دِفِسِت",ar:"تشتت الانتباه",n:"شُخّص به وحوّله لصالحه.",ex:[
+   ["He has attention deficit, but he uses it to his advantage.","لديه تشتت انتباه، لكنه يستخدمه لصالحه."],
+   ["Attention deficit makes long tasks harder.","تشتت الانتباه يجعل المهام الطويلة أصعب."]]},
+ {en:"hedge fund",ph:"هِدج فَند",ar:"صندوق تحوّط استثماري",n:"",ex:[
+   ["He worked at a hedge fund for many years.","عمل في صندوق تحوّط سنوات طويلة."],
+   ["Hedge funds take big risks.","صناديق التحوّط تخوض مخاطر كبيرة."]]},
+ {en:"portfolio manager",ph:"بورتفوليو مانَجَر",ar:"مدير محفظة استثمارية",n:"وظيفته الأساسية.",ex:[
+   ["A portfolio manager makes decisions every single day.","مدير المحفظة يتخذ قرارات كل يوم."],
+   ["He didn't need to be right every time.","لم يكن بحاجة لأن يصيب في كل مرة."]]},
+ {en:"crochet",ph:"كْروشيه",ar:"الكروشيه (حياكة)",n:"الحرف t صامت.",ex:[
+   ["He learned to crochet during meetings.","تعلّم الكروشيه أثناء الاجتماعات."],
+   ["She crochets while watching TV.","تحيك بالكروشيه وهي تشاهد التلفاز."]]},
+ {en:"yarn",ph:"يارن",ar:"خيط الصوف",n:"",ex:[
+   ["He used tons of yarn for his artwork.","استخدم كميات هائلة من الخيط في عمله."],
+   ["The yarn was heavier than he expected.","كان الخيط أثقل مما توقّع."]]},
+ {en:"stitch",ph:"سْتِتش",ar:"غُرزة واحدة",n:"رمز التعديل الهامشي.",ex:[
+   ["One stitch at a time.","غُرزة واحدة في كل مرة."],
+   ["A world record made of millions of stitches.","رقم قياسي مصنوع من ملايين الغُرز."]]},
+ {en:"land art",ph:"لاند آرت",ar:"فن الأرض (أعمال ضخمة)",n:"",ex:[
+   ["His land art can only be seen from the sky.","لا يمكن رؤية فنه الأرضي إلا من السماء."],
+   ["Land art takes weeks to finish.","فن الأرض يستغرق أسابيع لإنجازه."]]}
+]},
+{u:"محاضرة دونير",t:"لغة الاحتمالات",w:[
+ {en:"world record",ph:"وورلد ريكورد",ar:"رقم قياسي عالمي",n:"",ex:[
+   ["He holds a world record.","يحمل رقماً قياسياً عالمياً."],
+   ["He broke the world record with small daily steps.","حطّم الرقم القياسي بخطوات يومية صغيرة."]]},
+ {en:"fluent",ph:"فْلوَنت",ar:"طليق في اللغة",n:"",ex:[
+   ["I want to become fluent in English.","أريد أن أصبح طليقاً في الإنجليزية."],
+   ["He became fluent in German using an app.","أصبح طليقاً في الألمانية عبر تطبيق."]]},
+ {en:"odds",ph:"أودز",ar:"الاحتمالات / حظوظ النجاح",n:"",ex:[
+   ["Small improvements raise the odds of success.","التحسينات الصغيرة ترفع احتمالات النجاح."],
+   ["The odds are against me, but I'll try anyway.","الاحتمالات ضدي، لكني سأحاول رغم ذلك."]]},
+ {en:"probability",ph:"بروبَبِلِتي",ar:"الاحتمالية",n:"",ex:[
+   ["The probability of success goes up with practice.","احتمالية النجاح ترتفع مع التدريب."],
+   ["What's the probability they will call me back?","ما احتمالية أن يعاودوا الاتصال بي؟"]]},
+ {en:"decision making",ph:"دِسِجن ميكينج",ar:"اتخاذ القرار",n:"",ex:[
+   ["Good decision making is a skill you can train.","اتخاذ القرار الجيد مهارة يمكن تدريبها."],
+   ["Being tired hurts my decision making.","الإرهاق يضرّ باتخاذي للقرار."]]},
+ {en:"outcome",ph:"آوتكَم",ar:"النتيجة النهائية",n:"",ex:[
+   ["Focus on the process, not the outcome.","ركّز على العملية لا على النتيجة."],
+   ["The outcome was better than I expected.","كانت النتيجة أفضل مما توقعت."]]},
+ {en:"turns out",ph:"تيرنز آوت",ar:"اتضح أنّ...",n:"",ex:[
+   ["It turns out the hard part was starting.","اتضح أن الجزء الصعب هو البداية."],
+   ["Turns out I was overthinking it.","اتضح أنني كنت أُبالغ في التفكير."]]}
+]},
+{u:"محاضرة دونير",t:"الأثر المتراكم",w:[
+ {en:"dramatically",ph:"دْراماتيكْلي",ar:"بشكل هائل / جذري",n:"",ex:[
+   ["My English improved dramatically this year.","تحسّنت إنجليزيتي بشكل هائل هذا العام."],
+   ["That one change dramatically improved my results.","ذلك التغيير الواحد حسّن نتائجي جذرياً."]]},
+ {en:"exponentially",ph:"إكسبونِنشَلي",ar:"بشكل أُسّي",n:"",ex:[
+   ["Small gains grow exponentially over time.","المكاسب الصغيرة تنمو بشكل أُسّي مع الوقت."],
+   ["My audience grew exponentially after that video.","نما جمهوري بشكل أُسّي بعد ذلك الفيديو."]]},
+ {en:"significant",ph:"سِجْنِفِكَنت",ar:"جوهري / ذو أثر ملموس",n:"",ex:[
+   ["Seven words a day makes a significant difference.","سبع كلمات يومياً تصنع فرقاً جوهرياً."],
+   ["There was a significant improvement in my results.","كان هناك تحسّن جوهري في نتائجي."]]},
+ {en:"impact",ph:"إمْباكت",ar:"أثر / تأثير",n:"",ex:[
+   ["One small habit had a huge impact on my life.","عادة صغيرة كان لها أثر هائل في حياتي."],
+   ["I want my work to have a real impact.","أريد أن يكون لعملي أثر حقيقي."]]},
+ {en:"downtime",ph:"داونتايم",ar:"الوقت الميت / وقت الانتظار",n:"وقت انتظارك = فرصة.",ex:[
+   ["I use my downtime to review vocabulary.","أستغل وقتي الميت لمراجعة المفردات."],
+   ["There is a lot of downtime between tasks.","هناك وقت انتظار طويل بين المهام."]]},
+ {en:"the sum of its parts",ph:"",ar:"مجموع أجزائه",n:"",ex:[
+   ["Success is the sum of its parts.","النجاح هو مجموع أجزائه."],
+   ["The result is greater than the sum of its parts.","النتيجة أكبر من مجموع أجزائها."]]},
+ {en:"slightly better decisions",ph:"",ar:"قرارات أفضل بقليل",n:"خلاصة المحاضرة.",ex:[
+   ["Make slightly better decisions, more often.","اتخذ قرارات أفضل بقليل، بتكرار أكثر."],
+   ["Slightly better decisions today will change your year.","قرارات أفضل بقليل اليوم ستغيّر عامك."]]}
+]},
+
+/* ========== الوحدة 2: حياتك اليومية (7 أيام) ========== */
+{u:"حياتك اليومية",t:"الصباح والروتين",w:[
+ {en:"wake up",ph:"ويك أب",ar:"يستيقظ",n:"",ex:[
+   ["I wake up at five every morning.","أستيقظ الخامسة كل صباح."],
+   ["I woke up late today.","استيقظت متأخراً اليوم."]]},
+ {en:"get ready",ph:"قِت رِدي",ar:"يتجهّز",n:"",ex:[
+   ["Give me ten minutes to get ready.","أعطني عشر دقائق لأتجهّز."],
+   ["The kids are getting ready for school.","الأطفال يتجهزون للمدرسة."]]},
+ {en:"run late",ph:"رَن ليت",ar:"يتأخر عن موعده",n:"",ex:[
+   ["Sorry, I'm running late.","آسف، أنا متأخر."],
+   ["I'm running about ten minutes late.","أنا متأخر نحو عشر دقائق."]]},
+ {en:"on my way",ph:"أون ماي وَي",ar:"في الطريق",n:"",ex:[
+   ["I'm on my way now.","أنا في الطريق الآن."],
+   ["He's on his way to the office.","هو في طريقه إلى المكتب."]]},
+ {en:"grab",ph:"جْراب",ar:"يأخذ بسرعة",n:"",ex:[
+   ["Let me grab a coffee first.","دعني آخذ قهوة أولاً."],
+   ["I'll grab something to eat.","سآخذ شيئاً لآكله."]]},
+ {en:"traffic",ph:"تْرافِك",ar:"الزحام المروري",n:"",ex:[
+   ["The traffic is bad this morning.","الزحام سيء هذا الصباح."],
+   ["I was stuck in traffic.","كنت عالقاً في الزحام."]]},
+ {en:"in a hurry",ph:"إن أ هَري",ar:"على عجل",n:"",ex:[
+   ["Sorry, I'm in a hurry.","عذراً، أنا على عجل."],
+   ["Take your time — I'm not in a hurry.","خذ وقتك — لست على عجل."]]}
+]},
+{u:"حياتك اليومية",t:"الشراء والطلبات",w:[
+ {en:"order",ph:"أوردَر",ar:"يطلب / طلبية",n:"",ex:[
+   ["I'd like to order, please.","أريد أن أطلب من فضلك."],
+   ["My order hasn't arrived yet.","طلبي لم يصل بعد."]]},
+ {en:"pick up",ph:"بِك أب",ar:"يستلم / يُقلّ شخصاً",n:"استخدام مزدوج مهم.",ex:[
+   ["I'm here to pick up my order.","أتيت لاستلام طلبي."],
+   ["I'll pick you up at eight.","سأمرّ عليك الثامنة."]]},
+ {en:"receipt",ph:"رِسيت",ar:"إيصال / فاتورة",n:"الحرف p صامت.",ex:[
+   ["Can I get a receipt, please?","هل يمكنني الحصول على إيصال؟"],
+   ["Keep the receipt just in case.","احتفظ بالإيصال تحسباً."]]},
+ {en:"refund",ph:"ريفَند",ar:"استرداد المبلغ",n:"",ex:[
+   ["I'd like a refund, please.","أريد استرداد المبلغ من فضلك."],
+   ["They gave me a full refund.","أعادوا لي المبلغ كاملاً."]]},
+ {en:"discount",ph:"دِسكاونت",ar:"خصم",n:"",ex:[
+   ["Is there a discount on this?","هل يوجد خصم على هذا؟"],
+   ["I got it at a discount.","حصلت عليه بخصم."]]},
+ {en:"out of stock",ph:"آوت أوف سْتوك",ar:"غير متوفر / نفد",n:"",ex:[
+   ["Sorry, that item is out of stock.","عذراً، هذا الصنف غير متوفر."],
+   ["It's out of stock until next week.","غير متوفر حتى الأسبوع القادم."]]},
+ {en:"expensive",ph:"إكسْبِنسِف",ar:"غالٍ الثمن",n:"",ex:[
+   ["That's too expensive for me.","هذا غالٍ جداً بالنسبة لي."],
+   ["It's much cheaper online.","إنه أرخص بكثير عبر الإنترنت."]]}
+]},
+{u:"حياتك اليومية",t:"الطريق والقيادة",w:[
+ {en:"drop off",ph:"دْروب أوف",ar:"يُنزل الراكب / يوصّل",n:"",ex:[
+   ["Where should I drop you off?","أين أُنزلك؟"],
+   ["I'll drop you off at the mall.","سأنزلك عند المول."]]},
+ {en:"shortcut",ph:"شورتكَت",ar:"طريق مختصر",n:"",ex:[
+   ["I know a shortcut.","أعرف طريقاً مختصراً."],
+   ["Let's take the shortcut.","لنسلك الطريق المختصر."]]},
+ {en:"detour",ph:"ديتور",ar:"تحويلة",n:"",ex:[
+   ["There's a detour ahead.","هناك تحويلة أمامنا."],
+   ["We had to take a detour.","اضطررنا لسلوك تحويلة."]]},
+ {en:"rush hour",ph:"رَش آور",ar:"ساعة الذروة",n:"",ex:[
+   ["Avoid rush hour if you can.","تجنّب ساعة الذروة إن استطعت."],
+   ["It's rush hour, so it will be slow.","إنها ساعة الذروة، لذا ستكون بطيئة."]]},
+ {en:"fare",ph:"فير",ar:"أجرة الرحلة",n:"",ex:[
+   ["How much is the fare?","كم الأجرة؟"],
+   ["The fare is higher at night.","الأجرة أعلى ليلاً."]]},
+ {en:"directions",ph:"دِرِكشنز",ar:"إرشادات الطريق",n:"",ex:[
+   ["Can you give me directions?","هل تدلّني على الطريق؟"],
+   ["I followed the directions on the map.","اتبعت الاتجاهات على الخريطة."]]},
+ {en:"turn around",ph:"تِرن أراوند",ar:"يستدير عائداً",n:"",ex:[
+   ["You need to turn around here.","عليك أن تستدير هنا."],
+   ["I missed the exit, so I turned around.","فاتني المخرج، فاستدرت."]]}
+]},
+{u:"حياتك اليومية",t:"المال والفواتير",w:[
+ {en:"bill",ph:"بِل",ar:"فاتورة",n:"",ex:[
+   ["I need to pay the bill.","عليّ دفع الفاتورة."],
+   ["The electricity bill is due tomorrow.","فاتورة الكهرباء تُستحق غداً."]]},
+ {en:"afford",ph:"أفورد",ar:"يستطيع تحمّل التكلفة",n:"",ex:[
+   ["I can't afford it right now.","لا أستطيع تحمّل تكلفته حالياً."],
+   ["Can we afford this?","هل نستطيع تحمّل هذا؟"]]},
+ {en:"budget",ph:"بَجِت",ar:"ميزانية",n:"",ex:[
+   ["I'm on a tight budget this month.","ميزانيتي ضيقة هذا الشهر."],
+   ["That's not in the budget.","هذا ليس ضمن الميزانية."]]},
+ {en:"save up",ph:"سيف أب",ar:"يدّخر لهدف",n:"",ex:[
+   ["I'm saving up for a car.","أدّخر لشراء سيارة."],
+   ["We saved up for two years.","ادّخرنا لمدة عامين."]]},
+ {en:"owe",ph:"أو",ar:"يدين بـ",n:"الحرف w صامت.",ex:[
+   ["How much do I owe you?","كم أدين لك؟"],
+   ["I owe him two hundred riyals.","أدين له بمئتي ريال."]]},
+ {en:"installment",ph:"إنسْتولمِنت",ar:"قسط",n:"",ex:[
+   ["I pay it in monthly installments.","أدفعها بأقساط شهرية."],
+   ["The first installment is due today.","القسط الأول يُستحق اليوم."]]},
+ {en:"income",ph:"إنكَم",ar:"الدخل",n:"",ex:[
+   ["My income changes every month.","دخلي يتغير كل شهر."],
+   ["We need a second source of income.","نحتاج مصدر دخل ثانياً."]]}
+]},
+{u:"حياتك اليومية",t:"البيت والعائلة",w:[
+ {en:"chores",ph:"تشورز",ar:"أعمال المنزل",n:"",ex:[
+   ["I have a few chores to finish.","لديّ بعض أعمال المنزل لأنهيها."],
+   ["The kids help with the chores.","الأطفال يساعدون في أعمال المنزل."]]},
+ {en:"laundry",ph:"لوندري",ar:"الغسيل",n:"",ex:[
+   ["I need to do the laundry.","عليّ أن أغسل الملابس."],
+   ["The laundry is still wet.","الغسيل ما زال مبللاً."]]},
+ {en:"groceries",ph:"جْروسَريز",ar:"مشتريات البقالة",n:"",ex:[
+   ["I'm going to buy groceries.","سأذهب لشراء البقالة."],
+   ["Can you help me carry the groceries?","هل تساعدني في حمل المشتريات؟"]]},
+ {en:"fix",ph:"فِكس",ar:"يُصلح",n:"",ex:[
+   ["Can you fix this?","هل يمكنك إصلاح هذا؟"],
+   ["I fixed it myself.","أصلحته بنفسي."]]},
+ {en:"tidy up",ph:"تايدي أب",ar:"يرتّب المكان",n:"",ex:[
+   ["Let's tidy up before they arrive.","لنرتّب قبل وصولهم."],
+   ["Tidy up your room, please.","رتّب غرفتك من فضلك."]]},
+ {en:"bedtime",ph:"بِدتايم",ar:"وقت النوم",n:"",ex:[
+   ["It's past their bedtime.","تجاوزوا وقت نومهم."],
+   ["We read a story before bedtime.","نقرأ قصة قبل النوم."]]},
+ {en:"take care of",ph:"تيك كير أوف",ar:"يعتني بـ / يتولى",n:"",ex:[
+   ["I take care of my kids in the evening.","أعتني بأطفالي في المساء."],
+   ["Don't worry, I'll take care of it.","لا تقلق، سأتولى الأمر."]]}
+]},
+{u:"حياتك اليومية",t:"الصحة والجسم",w:[
+ {en:"exhausted",ph:"إجْزوستِد",ar:"منهك تماماً",n:"أقوى من tired.",ex:[
+   ["I'm exhausted after a long day.","أنا منهك بعد يوم طويل."],
+   ["You look exhausted.","تبدو منهكاً."]]},
+ {en:"sore",ph:"سور",ar:"متألم / ملتهب",n:"",ex:[
+   ["My back is sore.","ظهري يؤلمني."],
+   ["I have a sore throat.","عندي التهاب في الحلق."]]},
+ {en:"appointment",ph:"أبوينتمِنت",ar:"موعد محجوز",n:"",ex:[
+   ["I have a doctor's appointment at four.","عندي موعد مع الطبيب الرابعة."],
+   ["I need to book an appointment.","أحتاج لحجز موعد."]]},
+ {en:"prescription",ph:"بِرِسْكْرِبشن",ar:"وصفة طبية",n:"",ex:[
+   ["The doctor gave me a prescription.","أعطاني الطبيب وصفة طبية."],
+   ["I picked up my prescription.","استلمت وصفتي من الصيدلية."]]},
+ {en:"feel better",ph:"فيل بِتَر",ar:"يتحسن صحياً",n:"",ex:[
+   ["I hope you feel better soon.","أتمنى أن تتحسن قريباً."],
+   ["I feel much better today.","أشعر بتحسن كبير اليوم."]]},
+ {en:"checkup",ph:"تشِك أب",ar:"فحص دوري",n:"",ex:[
+   ["I go for a checkup every year.","أذهب لفحص دوري كل عام."],
+   ["It's just a routine checkup.","إنه مجرد فحص روتيني."]]},
+ {en:"rest",ph:"رِست",ar:"يرتاح / راحة",n:"",ex:[
+   ["You need to rest.","تحتاج للراحة."],
+   ["Get some rest tonight.","خذ قسطاً من الراحة الليلة."]]}
+]},
+{u:"حياتك اليومية",t:"الوقت والمواعيد",w:[
+ {en:"schedule",ph:"سْكِجول",ar:"جدول / يجدول",n:"",ex:[
+   ["My schedule is full this week.","جدولي ممتلئ هذا الأسبوع."],
+   ["Let's schedule a call.","لنحدد موعد مكالمة."]]},
+ {en:"postpone",ph:"بوسْتْبون",ar:"يؤجّل",n:"",ex:[
+   ["Can we postpone the meeting?","هل يمكننا تأجيل الاجتماع؟"],
+   ["The event was postponed.","تم تأجيل الفعالية."]]},
+ {en:"reschedule",ph:"ريسْكِجول",ar:"يعيد الجدولة",n:"",ex:[
+   ["I need to reschedule my appointment.","أحتاج لإعادة جدولة موعدي."],
+   ["Can we reschedule for Sunday?","هل نعيد الجدولة ليوم الأحد؟"]]},
+ {en:"on time",ph:"أون تايم",ar:"في الموعد تماماً",n:"",ex:[
+   ["Please be on time.","كن في الموعد من فضلك."],
+   ["The flight left on time.","غادرت الرحلة في موعدها."]]},
+ {en:"run out of time",ph:"رَن آوت أوف تايم",ar:"ينفد وقته",n:"",ex:[
+   ["We're running out of time.","وقتنا ينفد."],
+   ["I ran out of time before I finished.","نفد وقتي قبل أن أنهي."]]},
+ {en:"deadline",ph:"دِدلاين",ar:"موعد نهائي",n:"",ex:[
+   ["The deadline is Thursday.","الموعد النهائي هو الخميس."],
+   ["I met the deadline.","التزمت بالموعد النهائي."]]},
+ {en:"free up",ph:"فْري أب",ar:"يفرّغ وقتاً",n:"",ex:[
+   ["I'll free up some time tomorrow.","سأفرّغ بعض الوقت غداً."],
+   ["Can you free up an hour?","هل يمكنك تفريغ ساعة؟"]]}
+]},
+
+/* ========== الوحدة 3: الناس والعمل (7 أيام) ========== */
+{u:"الناس والعمل",t:"التعارف والحديث القصير",w:[
+ {en:"How's it going?",ph:"هاوز إت جوينج",ar:"كيف الأمور؟",n:"أكثر عبارة تحية شيوعاً.",ex:[
+   ["Hey, how's it going?","أهلاً، كيف الأمور؟"],
+   ["How's it going with the new job?","كيف الأمور مع الوظيفة الجديدة؟"]]},
+ {en:"catch up",ph:"كاتش أب",ar:"يتبادل الأخبار / يلحق بالمتأخر",n:"",ex:[
+   ["Let's catch up soon.","لنلتقي ونتبادل الأخبار قريباً."],
+   ["I need to catch up on my work.","أحتاج أن ألحق بما تأخر من عملي."]]},
+ {en:"by the way",ph:"باي ذَ وَي",ar:"بالمناسبة",n:"",ex:[
+   ["By the way, I sent you the file.","بالمناسبة، أرسلت لك الملف."],
+   ["By the way, congratulations!","بالمناسبة، مبروك!"]]},
+ {en:"Nice to meet you",ph:"نايس تو ميت يو",ar:"سعيد بلقائك",n:"",ex:[
+   ["Nice to meet you. I'm Yasser.","سعيد بلقائك. أنا ياسر."],
+   ["Nice to meet you too.","وأنا سعيد بلقائك أيضاً."]]},
+ {en:"actually",ph:"آكتشوَلي",ar:"في الواقع",n:"تُستخدم للتصحيح بلطف.",ex:[
+   ["Actually, I've changed my mind.","في الواقع، غيّرت رأيي."],
+   ["It's actually easier than it looks.","في الواقع هو أسهل مما يبدو."]]},
+ {en:"I mean",ph:"آي مين",ar:"أقصد",n:"",ex:[
+   ["I mean, it's not a big deal.","أقصد، ليست مسألة كبيرة."],
+   ["I mean I'll try, but no promises.","أقصد سأحاول، لكن بلا وعود."]]},
+ {en:"No worries",ph:"نو وَريز",ar:"ولا يهمك / لا تقلق",n:"",ex:[
+   ["No worries, take your time.","ولا يهمك، خذ وقتك."],
+   ["No worries at all.","لا تقلق إطلاقاً."]]}
+]},
+{u:"الناس والعمل",t:"المشاعر والآراء",w:[
+ {en:"I feel like",ph:"آي فيل لايك",ar:"أشعر أن / لديّ رغبة في",n:"",ex:[
+   ["I feel like I'm making progress.","أشعر أنني أتقدم."],
+   ["I feel like going for a walk.","لديّ رغبة في المشي."]]},
+ {en:"I'd rather",ph:"آيد رادَر",ar:"أفضّل أن",n:"",ex:[
+   ["I'd rather start early.","أفضّل أن أبدأ مبكراً."],
+   ["I'd rather not talk about it.","أفضّل ألا أتحدث عن الأمر."]]},
+ {en:"It depends",ph:"إت دِبِندز",ar:"يعتمد على الظرف",n:"",ex:[
+   ["It depends on the traffic.","يعتمد على الزحام."],
+   ["It depends. Let me check.","يعتمد. دعني أتحقق."]]},
+ {en:"I'm not sure",ph:"آيم نوت شور",ar:"لست متأكداً",n:"",ex:[
+   ["I'm not sure yet.","لست متأكداً بعد."],
+   ["I'm not sure I understand.","لست متأكداً أنني فهمت."]]},
+ {en:"That makes sense",ph:"ذات ميكس سِنس",ar:"هذا منطقي",n:"",ex:[
+   ["That makes sense to me.","هذا منطقي بالنسبة لي."],
+   ["Ah, that makes sense now.","آه، صار الأمر منطقياً الآن."]]},
+ {en:"Fair enough",ph:"فير إناف",ar:"كلام معقول / موافق",n:"",ex:[
+   ["Fair enough, let's do it your way.","كلام معقول، لنفعلها بطريقتك."],
+   ["Fair enough. I understand.","معقول. أفهم ذلك."]]},
+ {en:"to be honest",ph:"تو بي أونِست",ar:"بصراحة",n:"",ex:[
+   ["To be honest, I was nervous.","بصراحة، كنت متوتراً."],
+   ["To be honest, I need more time.","بصراحة، أحتاج وقتاً أكثر."]]}
+]},
+{u:"الناس والعمل",t:"العمل اليومي",w:[
+ {en:"follow up",ph:"فولو أب",ar:"يتابع الموضوع",n:"",ex:[
+   ["I'll follow up with them tomorrow.","سأتابع معهم غداً."],
+   ["Just following up on my email.","أتابع فقط بخصوص بريدي."]]},
+ {en:"reach out",ph:"ريتش آوت",ar:"يتواصل مع",n:"",ex:[
+   ["I reached out to the hiring manager.","تواصلت مع مدير التوظيف."],
+   ["Feel free to reach out anytime.","تواصل معي في أي وقت."]]},
+ {en:"get back to you",ph:"قِت باك تو يو",ar:"يعاود الرد عليك",n:"",ex:[
+   ["I'll get back to you by Sunday.","سأعاود الرد عليك بحلول الأحد."],
+   ["Thanks, I'll get back to you soon.","شكراً، سأرد عليك قريباً."]]},
+ {en:"in charge of",ph:"إن تشارج أوف",ar:"مسؤول عن",n:"مفيدة في المقابلات.",ex:[
+   ["I was in charge of the whole project.","كنت مسؤولاً عن المشروع كاملاً."],
+   ["Who is in charge here?","من المسؤول هنا؟"]]},
+ {en:"handle",ph:"هاندِل",ar:"يتولى / يتعامل مع",n:"",ex:[
+   ["I can handle it.","أستطيع تولّي الأمر."],
+   ["She handles all the paperwork.","هي تتولى كل الأوراق."]]},
+ {en:"update",ph:"أبديت",ar:"تحديث / يحدّث",n:"",ex:[
+   ["Any update on the application?","هل من تحديث بخصوص الطلب؟"],
+   ["I'll update you tomorrow.","سأوافيك بالمستجدات غداً."]]},
+ {en:"attend",ph:"أتِند",ar:"يحضر اجتماعاً",n:"",ex:[
+   ["I attended the meeting yesterday.","حضرت الاجتماع أمس."],
+   ["Will you attend the training?","هل ستحضر التدريب؟"]]}
+]},
+{u:"الناس والعمل",t:"المقابلة الوظيفية",w:[
+ {en:"apply for",ph:"أبلاي فور",ar:"يتقدّم لوظيفة",n:"",ex:[
+   ["I applied for the position last week.","تقدّمت للوظيفة الأسبوع الماضي."],
+   ["I'm applying for a new role.","أتقدّم لدور جديد."]]},
+ {en:"background",ph:"باكجْراوند",ar:"الخلفية المهنية",n:"",ex:[
+   ["My background is in administration.","خلفيتي في الإدارة."],
+   ["Tell me about your background.","حدثني عن خلفيتك."]]},
+ {en:"strengths",ph:"سْتْرِنجثس",ar:"نقاط القوة",n:"سؤال شبه مؤكد في المقابلة.",ex:[
+   ["One of my strengths is organization.","من نقاط قوتي التنظيم."],
+   ["What are your strengths?","ما نقاط قوتك؟"]]},
+ {en:"experience",ph:"إكسْبيريَنس",ar:"خبرة / تجربة",n:"",ex:[
+   ["I have eight years of experience.","لديّ ثماني سنوات خبرة."],
+   ["That experience taught me a lot.","تلك التجربة علّمتني الكثير."]]},
+ {en:"look forward to",ph:"لوك فورورد تو",ar:"يتطلع إلى",n:"تُختم بها الرسائل الرسمية.",ex:[
+   ["I look forward to hearing from you.","أتطلع لسماع ردكم."],
+   ["I'm looking forward to the interview.","أتطلع للمقابلة."]]},
+ {en:"available",ph:"أفيلَبِل",ar:"متاح / متوفر",n:"",ex:[
+   ["I'm available to start immediately.","أنا متاح للبدء فوراً."],
+   ["Are you available on Tuesday?","هل أنت متاح يوم الثلاثاء؟"]]},
+ {en:"notice period",ph:"نوتِس بيريَد",ar:"فترة الإشعار",n:"",ex:[
+   ["My notice period is one month.","فترة إشعاري شهر واحد."],
+   ["I can start after my notice period.","أستطيع البدء بعد فترة الإشعار."]]}
+]},
+{u:"الناس والعمل",t:"الاعتذار والتقدير",w:[
+ {en:"I apologize",ph:"آي أبولوجايز",ar:"أعتذر (رسمي)",n:"أرسمَ من sorry.",ex:[
+   ["I apologize for the delay.","أعتذر عن التأخير."],
+   ["I apologize — that was my mistake.","أعتذر — كان خطئي."]]},
+ {en:"my fault",ph:"ماي فولت",ar:"خطئي أنا",n:"",ex:[
+   ["That's my fault, not yours.","هذا خطئي، لا خطؤك."],
+   ["It was my fault entirely.","كان خطئي تماماً."]]},
+ {en:"It won't happen again",ph:"",ar:"لن يتكرر",n:"",ex:[
+   ["I'm sorry. It won't happen again.","آسف. لن يتكرر."],
+   ["I promise it won't happen again.","أعدك أنه لن يتكرر."]]},
+ {en:"Do you mind",ph:"دو يو مايند",ar:"هل تمانع",n:"",ex:[
+   ["Do you mind if I call you later?","هل تمانع أن أتصل بك لاحقاً؟"],
+   ["Do you mind waiting five minutes?","هل تمانع الانتظار خمس دقائق؟"]]},
+ {en:"appreciate",ph:"أبْريشييت",ar:"يقدّر ويمتنّ",n:"",ex:[
+   ["I really appreciate your help.","أقدّر مساعدتك حقاً."],
+   ["I'd appreciate a quick reply.","سأقدّر رداً سريعاً."]]},
+ {en:"Thanks for your patience",ph:"",ar:"شكراً لصبرك",n:"",ex:[
+   ["Thanks for your patience.","شكراً لصبرك."],
+   ["Thanks for your patience — we're almost done.","شكراً لصبرك — كدنا ننتهي."]]},
+ {en:"It's up to you",ph:"إتس أب تو يو",ar:"الأمر عائد لك",n:"",ex:[
+   ["It's up to you. I'm fine either way.","الأمر عائد لك. أنا موافق على الحالتين."],
+   ["The decision is up to you.","القرار عائد لك."]]}
+]},
+{u:"الناس والعمل",t:"الطلب والرفض بلطف",w:[
+ {en:"Could you",ph:"كود يو",ar:"هل يمكنك (طلب مهذب)",n:"",ex:[
+   ["Could you send me the details?","هل يمكنك إرسال التفاصيل لي؟"],
+   ["Could you repeat that, please?","هل يمكنك إعادة ذلك من فضلك؟"]]},
+ {en:"I'd love to, but",ph:"آيد لَف تو بَت",ar:"أودّ ذلك، لكن",n:"رفض لطيف.",ex:[
+   ["I'd love to, but I'm busy tonight.","أودّ ذلك، لكني مشغول الليلة."],
+   ["I'd love to, but I can't make it.","أودّ ذلك، لكن لا أستطيع الحضور."]]},
+ {en:"unfortunately",ph:"أنفورتشِنَتلي",ar:"للأسف",n:"",ex:[
+   ["Unfortunately, I can't come.","للأسف، لا أستطيع الحضور."],
+   ["Unfortunately, it's already sold.","للأسف، بيع بالفعل."]]},
+ {en:"another time",ph:"أنَذَر تايم",ar:"في وقت آخر",n:"",ex:[
+   ["Maybe another time.","ربما في وقت آخر."],
+   ["Let's do it another time.","لنفعلها في وقت آخر."]]},
+ {en:"Count me in",ph:"كاونت مي إن",ar:"احسبني معكم",n:"قبول متحمس.",ex:[
+   ["Count me in for Friday.","احسبني معكم يوم الجمعة."],
+   ["Sounds great — count me in.","يبدو رائعاً — احسبني معكم."]]},
+ {en:"Let me check",ph:"لِت مي تشِك",ar:"دعني أتحقق",n:"",ex:[
+   ["Let me check my schedule.","دعني أتحقق من جدولي."],
+   ["Let me check and get back to you.","دعني أتحقق وأعاود الرد."]]},
+ {en:"I'll pass",ph:"آيل باس",ar:"سأتخطى هذه المرة",n:"رفض غير رسمي.",ex:[
+   ["Thanks, but I'll pass this time.","شكراً، لكني سأتخطى هذه المرة."],
+   ["I'll pass on dessert.","سأتخطى الحلوى."]]}
+]},
+{u:"الناس والعمل",t:"حلّ المشاكل",w:[
+ {en:"figure out",ph:"فِجَر آوت",ar:"يستوعب / يجد الحل",n:"",ex:[
+   ["I need to figure out what went wrong.","أحتاج لمعرفة ما الذي حدث خطأ."],
+   ["We'll figure it out together.","سنجد الحل معاً."]]},
+ {en:"deal with",ph:"ديل وِذ",ar:"يتعامل مع",n:"",ex:[
+   ["I'll deal with it in the morning.","سأتعامل معه في الصباح."],
+   ["It's hard to deal with pressure.","من الصعب التعامل مع الضغط."]]},
+ {en:"work out",ph:"وِرك آوت",ar:"تُحلّ الأمور / يتمرّن",n:"معنيان مختلفان.",ex:[
+   ["Don't worry, it will work out.","لا تقلق، الأمور ستُحل."],
+   ["I work out three times a week.","أتمرّن ثلاث مرات أسبوعياً."]]},
+ {en:"come up with",ph:"كَم أب وِذ",ar:"يخرج بفكرة / يبتكر",n:"",ex:[
+   ["I came up with a better idea.","خرجت بفكرة أفضل."],
+   ["We need to come up with a plan.","نحتاج للخروج بخطة."]]},
+ {en:"run into",ph:"رَن إنتو",ar:"يواجه / يصادف",n:"",ex:[
+   ["I ran into a problem.","واجهت مشكلة."],
+   ["I ran into an old friend today.","صادفت صديقاً قديماً اليوم."]]},
+ {en:"sort out",ph:"سورت آوت",ar:"يحلّ ويرتّب",n:"",ex:[
+   ["I'll sort it out today.","سأحلّها اليوم."],
+   ["We sorted out the issue.","حللنا المشكلة."]]},
+ {en:"keep an eye on",ph:"كيب أن آي أون",ar:"يراقب / ينتبه لـ",n:"",ex:[
+   ["Keep an eye on the kids.","انتبه للأطفال."],
+   ["Keep an eye on the time.","راقب الوقت."]]}
+]}
+
+];
+
+</script>
+<script>
+/* ================= state ================= */
+const ALL = DAYS.flatMap(d=>d.w);
+const BY_EN = Object.fromEntries(ALL.map(w=>[w.en,w]));
+const INTERVALS = [1,3,7,16,35,90];   // أيام
+const PASS = 12;                       // من 14 للكلمات الجديدة
+const MAX_REVIEW = 15;
+
+let P = { day:0, srs:{}, hist:[] };    // day = عدد الأيام المكتملة
+let S = {};                            // حالة الجلسة
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const shuffle = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const KEY = 'de_v3';
+
+function today(){ const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); }
+function addDays(n){ const d=new Date(); d.setDate(d.getDate()+n); return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); }
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
+function load(){ try{ const v=localStorage.getItem(KEY); if(v) P=Object.assign(P,JSON.parse(v)); }catch(e){} }
+function show(v){ document.querySelectorAll('.view').forEach(x=>x.classList.remove('on')); $(v).classList.add('on'); scrollTo(0,0); }
+function say(t){ if(!window.speechSynthesis) return; const u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+
+function dueWords(){
+  const t = today();
+  return Object.keys(P.srs).filter(en => BY_EN[en] && P.srs[en].due <= t).map(en=>BY_EN[en]);
+}
+function streak(){
+  if(!P.hist.length) return 0;
+  const set = new Set(P.hist);
+  let n=0, d = set.has(today()) ? 0 : 1;   // يسمح باستمرار السلسلة حتى نهاية اليوم
+  if(!set.has(today()) && !set.has(addDays(-1))) return 0;
+  for(;;){ const k = addDays(-d); if(set.has(k)){ n++; d++; } else break; }
+  return n;
+}
+
+/* ---- مراجعة السبت المكثفة ---- */
+const SAT_SIZE = 30;
+function isSaturday(){ return new Date().getDay() === 6; }
+function satPool(){
+  // كل الكلمات المتعلَّمة، بأولوية الأضعف (box أقل) ثم الأقرب استحقاقاً
+  const learned = ALL.filter(w=>P.srs[w.en]);
+  return learned.sort((a,b)=>{
+    const A=P.srs[a.en], B=P.srs[b.en];
+    if(A.b!==B.b) return A.b-B.b;
+    return A.due < B.due ? -1 : 1;
+  }).slice(0, SAT_SIZE);
+}
+function startSaturday(){
+  const pool = satPool();
+  if(!pool.length){ alert('لم تتعلم أي كلمة بعد.'); return; }
+  S = { newWords:[], reviews: shuffle(pool), dayIdx:P.day, isNewDay:false, sat:true };
+  startQuiz();
+}
+
+/* ================= HOME ================= */
+function renderHome(){
+  const due = dueWords(), t = today();
+  const doneToday = P.hist.includes(t);
+  const learned = Object.keys(P.srs).length;
+
+  $('s-streak').textContent = streak();
+  $('s-learned').textContent = learned;
+  $('s-day').textContent = P.day;
+
+  const finished = P.day >= DAYS.length;
+  const d = finished ? null : DAYS[P.day];
+  const sat = isSaturday() && learned > 0;
+
+  if(sat){
+    const pool = satPool();
+    $('today').className = 'today';
+    $('today').innerHTML = `
+      <div class="t-unit">يوم السبت</div>
+      <div class="t-title">🔁 المراجعة المكثفة</div>
+      <div class="t-line">لا كلمات جديدة اليوم. ${pool.length} كلمة من كل ما مضى — بأولوية الأضعف عندك.<br>هذا اليوم هو ما يمنع تسرّب ما تعلمته.</div>
+      <button class="btn tide" id="t-sat" style="margin-top:16px">ابدأ مراجعة السبت</button>
+      ${finished?'':`<button class="btn ghost" id="t-skip" style="margin-top:9px">تخطَّ وخذ كلمات اليوم ${P.day+1} الجديدة</button>`}`;
+    $('t-sat').onclick = startSaturday;
+    if($('t-skip')) $('t-skip').onclick = ()=> startSession(true);
+  }
+  else if(finished && !due.length){
+    $('today').className='today rest';
+    $('today').innerHTML = `<div class="t-title">أنهيت كل الكلمات المتاحة 🎉</div>
+      <div class="t-line">${DAYS.length} يوماً · ${ALL.length} كلمة. اطلب الشهر التالي، أو راجع كلماتك.</div>`;
+  } else if(doneToday && !due.length){
+    $('today').className='today rest';
+    $('today').innerHTML = `<div class="t-title">أنجزت جلسة اليوم ✓</div>
+      <div class="t-line">لا توجد مراجعات مستحقة. ارجع غداً — هذا هو التعديل الهامشي.</div>
+      <button class="btn ghost" id="t-extra" style="margin-top:14px">أكمل يوماً إضافياً على أي حال</button>`;
+    $('t-extra').onclick = ()=> startSession(true);
+  } else {
+    $('today').className='today';
+    $('today').innerHTML = `
+      <div class="t-unit">${finished ? 'مراجعة' : esc(d.u)}</div>
+      <div class="t-title">${finished ? 'جلسة مراجعة' : 'اليوم ' + (P.day+1) + ' — ' + esc(d.t)}</div>
+      <div class="t-line">${finished ? '' : '7 كلمات جديدة'}${(!finished && due.length)?' + ':''}${due.length ? Math.min(due.length,MAX_REVIEW)+' كلمة للمراجعة' : ''}</div>
+      ${finished ? '' : `<div class="t-words">${d.w.map(w=>`<span class="tag">${esc(w.en)}</span>`).join('')}</div>`}
+      <button class="btn" id="t-go" style="margin-top:16px">${doneToday?'جلسة مراجعة':'ابدأ جلسة اليوم'}</button>`;
+    $('t-go').onclick = ()=> startSession(false);
+  }
+
+  $('strip').innerHTML = ALL.map(w=>{
+    const s = P.srs[w.en];
+    if(!s) return `<div class="seg"></div>`;
+    return `<div class="seg ${s.due<=t?'due':'on'}"></div>`;
+  }).join('');
+  $('cap-l').textContent = `${learned} / ${ALL.length} كلمة`;
+  $('cap-r').textContent = due.length ? `${due.length} تحتاج مراجعة` : 'لا مراجعات مستحقة';
+}
+
+/* ================= SESSION ================= */
+function startSession(force){
+  const finished = P.day >= DAYS.length;
+  const newWords = (finished) ? [] : DAYS[P.day].w;
+  const reviews  = shuffle(dueWords()).slice(0, MAX_REVIEW);
+  S = { newWords, reviews, i:0, dayIdx:P.day, isNewDay: !finished };
+  if(!newWords.length){ if(!reviews.length){ renderHome(); return; } startQuiz(); return; }
+  show('v-learn'); renderLearn();
+}
+
+function renderLearn(){
+  const w = S.newWords[S.i];
+  $('card').classList.remove('flipped'); $('face-back').scrollTop=0;
+  const d = DAYS[S.dayIdx];
+  $('l-title').textContent = `اليوم ${S.dayIdx+1} — ${d.t}`;
+  $('l-step').textContent = `${S.i+1} / 7`;
+  $('l-track').style.width = ((S.i+1)/7*100)+'%';
+  $('w-en').textContent = w.en;
+  $('w-en').className = 'word'+(w.en.length>16?' sm':'');
+  $('w-ph').textContent = w.ph;
+  $('b-en').textContent = w.en;
+  $('w-ar').textContent = w.ar;
+  $('w-ex').innerHTML = w.ex.map((p,k)=>
+    `<div class="ex"><button class="ex-say" data-k="${k}">🔈</button>
+     <div class="ex-body"><div class="ex-en">${esc(p[0])}</div><div class="ex-ar">${esc(p[1])}</div></div></div>`).join('');
+  $('w-ex').querySelectorAll('.ex-say').forEach(b=>b.onclick=e=>{e.stopPropagation();say(w.ex[+b.dataset.k][0]);});
+  $('w-note').textContent = w.n; $('w-note').style.display = w.n?'block':'none';
+  $('l-next').textContent = (S.i===6)?'ابدأ التمرين ←':'التالي';
+}
+$('card').onclick = e => { if(!e.target.closest('button')) $('card').classList.toggle('flipped'); };
+$('speak').onclick = e => { e.stopPropagation(); say(S.newWords[S.i].en); };
+$('l-next').onclick = ()=>{ if(S.i<6){S.i++;renderLearn();} else startQuiz(); };
+$('l-back').onclick = ()=>{ renderHome(); show('v-home'); };
+
+/* ---- quiz ---- */
+function mkQ(w, dir, isNew){
+  const distract = shuffle(ALL.filter(x=>x.en!==w.en)).slice(0,3);
+  return {w, dir, isNew, opts:shuffle([w,...distract])};
+}
+function startQuiz(){
+  const qs = [];
+  S.newWords.forEach(w=>{ qs.push(mkQ(w,'en2ar',true)); qs.push(mkQ(w,'ar2en',true)); });
+  const nq = shuffle(qs);
+  const rq = shuffle(S.reviews.map(w=> mkQ(w, Math.random()<.5?'en2ar':'ar2en', false)));
+  S.qs = [...nq, ...rq];
+  S.i = 0; S.newCorrect = 0; S.revCorrect = 0; S.missed = new Set();
+  show('v-quiz'); renderQ();
+}
+function renderQ(){
+  const q = S.qs[S.i], en = q.dir==='en2ar';
+  $('q-title').textContent = q.isNew ? 'تمرين الكلمات الجديدة' : 'المراجعة المتباعدة';
+  $('q-step').textContent = `${S.i+1} / ${S.qs.length}`;
+  $('q-track').style.width = (S.i/S.qs.length*100)+'%';
+  $('q-type').textContent = q.isNew ? 'جديد' : '🔁 مراجعة';
+  $('q-type').className = 'qtype'+(q.isNew?'':' rev');
+  $('q-kind').textContent = en ? 'ما معنى هذه الكلمة؟' : 'أي كلمة تعني هذا؟';
+  const txt = en ? q.w.en : q.w.ar;
+  $('q-text').textContent = txt;
+  $('q-text').className = 'qtext'+(en?' en':'')+(txt.length>18?' sm':'');
+  if(en) say(q.w.en);
+  $('q-opts').innerHTML = q.opts.map((o,k)=>`<button class="opt ${en?'':'en'}" data-k="${k}">${esc(en?o.ar:o.en)}</button>`).join('');
+  $('q-opts').querySelectorAll('.opt').forEach(b=>{
+    b.onclick = ()=>{
+      const right = q.opts[+b.dataset.k].en === q.w.en;
+      $('q-opts').querySelectorAll('.opt').forEach((x,k)=>{ x.disabled=true; if(q.opts[k].en===q.w.en) x.classList.add('right'); });
+      if(right){ q.isNew ? S.newCorrect++ : S.revCorrect++; }
+      else { b.classList.add('wrong'); S.missed.add(q.w.en); }
+      if(!q.isNew) grade(q.w.en, right);
+      setTimeout(()=>{ S.i++; S.i < S.qs.length ? renderQ() : finish(); }, right?520:1100);
+    };
+  });
+}
+$('q-back').onclick = ()=>{ renderHome(); show('v-home'); };
+
+/* ---- SRS grading ---- */
+function grade(en, right){
+  const s = P.srs[en] || {b:0, due:today()};
+  s.b = right ? Math.min(s.b+1, INTERVALS.length-1) : 0;
+  s.due = addDays(INTERVALS[s.b]);
+  P.srs[en] = s; save();
+}
+
+/* ---- result ---- */
+function finish(){
+  const nTotal = S.newWords.length*2;
+  const passed = nTotal ? S.newCorrect >= PASS : true;
+  show('v-result');
+
+  if(nTotal){
+    $('r-score').textContent = S.newCorrect+'/'+nTotal;
+    $('r-score').className = 'big '+(passed?'pass':'fail');
+    $('r-verdict').textContent = passed ? 'ثبّتت كلمات اليوم.' : `تحتاج ${PASS} على الأقل للانتقال.`;
+  } else {
+    const pctR = S.reviews.length ? Math.round(S.revCorrect/S.reviews.length*100) : 0;
+    $('r-score').textContent = S.revCorrect+'/'+S.reviews.length;
+    $('r-score').className = 'big '+(pctR>=80?'pass':'fail');
+    $('r-verdict').textContent = S.sat
+      ? (pctR>=80 ? 'مراجعة السبت مكتملة. أساسك متين.' : 'مراجعة السبت مكتملة — الكلمات الضعيفة رجعت لبداية الدورة.')
+      : 'أنهيت المراجعة.';
+  }
+
+  if(passed){
+    // سجّل الكلمات الجديدة في نظام المراجعة
+    S.newWords.forEach(w=>{
+      if(!P.srs[w.en]) P.srs[w.en] = {b: S.missed.has(w.en)?0:1, due: addDays(S.missed.has(w.en)?1:1)};
+    });
+    if(S.isNewDay && S.dayIdx === P.day) P.day++;
+    const t = today();
+    if(!P.hist.includes(t)) P.hist.push(t);
+    save();
+    $('r-sched').textContent = S.sat
+      ? `مرّرت ${S.reviews.length} كلمة. كل كلمة أخطأت فيها رجعت لأول الدورة (تعود غداً).`
+      : (S.reviews.length
+        ? `راجعت ${S.reviews.length} كلمة قديمة. ستعود إليك تلقائياً في مواعيدها.`
+        : 'ستعود كلمات اليوم للمراجعة غداً.');
+    $('r-continue').textContent = 'تم';
+    $('r-continue').onclick = ()=>{ renderHome(); show('v-home'); };
+    const miss = [...S.missed];
+    $('r-retry').hidden = !miss.length;
+    $('r-retry').textContent = 'راجع الكلمات التي أخطأت فيها';
+    $('r-retry').onclick = ()=>{ S.reviews = miss.map(e=>BY_EN[e]); S.newWords=[]; S.isNewDay=false; startQuiz(); };
+  } else {
+    $('r-sched').textContent = '';
+    $('r-continue').textContent = 'أعد التمرين';
+    $('r-continue').onclick = ()=>{ startQuiz(); };
+    $('r-retry').hidden = false;
+    $('r-retry').textContent = 'راجع البطاقات أولاً';
+    $('r-retry').onclick = ()=>{ S.i=0; show('v-learn'); renderLearn(); };
+  }
+
+  const list = nTotal ? S.newWords : S.reviews;
+  $('r-h').textContent = nTotal ? 'كلمات اليوم' : 'كلمات المراجعة';
+  $('r-rows').innerHTML = list.map(w=>`<div class="rrow ${S.missed.has(w.en)?'miss':''}"><span>${esc(w.en)}</span><span>${esc(w.ar)}</span></div>`).join('');
+}
+
+/* ================= BROWSE ================= */
+function renderBrowse(f=''){
+  const q = f.trim().toLowerCase();
+  const list = ALL.filter(w => !q || w.en.toLowerCase().includes(q) || w.ar.includes(q));
+  $('b-count').textContent = `${list.length}`;
+  $('b-list').innerHTML = list.map(w=>{
+    const learned = !!P.srs[w.en];
+    return `<div class="brow"><span class="dot ${learned?'l':''}"></span>
+      <div class="bi"><div class="be">${esc(w.en)}</div><div class="ba">${esc(w.ar)}</div></div>
+      <button class="bx" data-w="${esc(w.en)}">🔈</button></div>`;
+  }).join('') || '<div class="note">لا نتائج.</div>';
+  $('b-list').querySelectorAll('.bx').forEach(b=>b.onclick=()=>say(b.dataset.w));
+}
+$('m-browse').onclick = ()=>{ renderBrowse(); show('v-browse'); };
+$('b-search').oninput = e => renderBrowse(e.target.value);
+$('b-back').onclick = ()=>{ renderHome(); show('v-home'); };
+
+/* ================= SPEAK DRILL ================= */
+function drillPool(){
+  const learned = ALL.filter(w=>P.srs[w.en]);
+  const pool = (learned.length?learned:ALL);
+  return pool.flatMap(w=>w.ex);
+}
+let drillN = 0;
+function renderDrill(){
+  const pool = drillPool();
+  const p = pool[Math.floor(Math.random()*pool.length)];
+  S.drill = p;
+  $('d-ar').textContent = p[1];
+  $('d-en').textContent = p[0];
+  $('d-en').style.display='none';
+  $('d-hide').style.display='block';
+  $('d-step').textContent = ++drillN;
+}
+$('m-drill').onclick = ()=>{ drillN=0; renderDrill(); show('v-drill'); };
+$('d-reveal').onclick = ()=>{ $('d-en').style.display='block'; $('d-hide').style.display='none'; say(S.drill[0]); };
+$('d-next').onclick = renderDrill;
+$('d-back').onclick = ()=>{ renderHome(); show('v-home'); };
+
+/* ================= FREE REVIEW ================= */
+$('m-review').onclick = ()=>{
+  const learned = ALL.filter(w=>P.srs[w.en]);
+  if(!learned.length){ alert('لم تتعلم أي كلمة بعد.'); return; }
+  S = { newWords:[], reviews: shuffle(learned).slice(0,15), dayIdx:P.day, isNewDay:false };
+  startQuiz();
+};
+
+/* ================= BACKUP ================= */
+$('m-backup').onclick = ()=>{ $('k-data').value = JSON.stringify(P); show('v-backup'); };
+$('k-copy').onclick = async ()=>{
+  try{ await navigator.clipboard.writeText($('k-data').value); $('k-copy').textContent='تم النسخ ✓'; }
+  catch(e){ $('k-data').select(); document.execCommand('copy'); $('k-copy').textContent='تم النسخ ✓'; }
+  setTimeout(()=>$('k-copy').textContent='نسخ التقدّم',1600);
+};
+$('k-restore').onclick = ()=>{
+  try{
+    const o = JSON.parse($('k-in').value);
+    if(typeof o.day!=='number' || !o.srs) throw 0;
+    P = o; save(); renderHome(); show('v-home');
+  }catch(e){ alert('النص غير صالح.'); }
+};
+$('k-reset').onclick = ()=>{
+  if(confirm('تصفير كل التقدّم؟ لا يمكن التراجع.')){ P={day:0,srs:{},hist:[]}; save(); renderHome(); show('v-home'); }
+};
+$('k-back').onclick = ()=>{ renderHome(); show('v-home'); };
+
+/* ================= BOOT ================= */
+load(); renderHome();
+</script>
+</body>
+</html>
